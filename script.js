@@ -1,0 +1,30 @@
+let TextBtn = document.getElementById('text-feild');
+let SubmitBtn = document.getElementById('Submitbtn');
+let GalleryBtn = document.getElementById('Gallerybtn');
+let BackBtn = document.getElementById('backbtn');
+let Gallery = document.getElementById('gallery');
+let List = document.getElementById('list');
+function addtolist() {
+    TextBtn.style.backgroundColor = 'green';
+    setTimeout(() => {
+        TextBtn.style.backgroundColor = 'white';
+    }, 200);
+    let galleryitem = document.createElement('li');
+    galleryitem.textContent=TextBtn.value;
+    if (TextBtn.value != '')
+        List.appendChild(galleryitem);
+    TextBtn.value = '';
+}
+function viewlist() {
+    GalleryBtn.hidden = true;
+    BackBtn.hidden = false;
+    Gallery.hidden = false;
+}
+function closelist() {
+    GalleryBtn.hidden = false;
+    BackBtn.hidden = true;
+    Gallery.hidden = true;
+}
+BackBtn.addEventListener('click', closelist);
+GalleryBtn.addEventListener('click', viewlist);
+SubmitBtn.addEventListener('click', addtolist);
