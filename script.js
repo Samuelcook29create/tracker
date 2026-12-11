@@ -2,6 +2,7 @@ let TextBtn = document.getElementById('text-feild');
 let SubmitBtn = document.getElementById('Submitbtn');
 let GalleryBtn = document.getElementById('Gallerybtn');
 let BackBtn = document.getElementById('backbtn');
+let toggleBtn = document.getElementById('datatoggle')
 let Gallery = document.getElementById('gallery');
 let List = document.getElementById('list');
 let Date_list = document.getElementById('date');
@@ -31,7 +32,10 @@ function closelist() {
     BackBtn.hidden = true;
     Gallery.hidden = true;
 }
+function toggletracking(){
 
+}
+toggleBtn.addEventListener('click', toggletracking)
 BackBtn.addEventListener('click', closelist);
 GalleryBtn.addEventListener('click', viewlist);
 SubmitBtn.addEventListener('click', addtolist);
