@@ -4,6 +4,9 @@ let GalleryBtn = document.getElementById('Gallerybtn');
 let BackBtn = document.getElementById('backbtn');
 let Gallery = document.getElementById('gallery');
 let List = document.getElementById('list');
+let Date_list = document.getElementById('date');
+let Current_date = new Date;
+let Date_options = {year: 'numeric',month: 'numeric',day: 'numeric'};
 function addtolist() {
     TextBtn.style.backgroundColor = 'green';
     setTimeout(() => {
@@ -14,6 +17,9 @@ function addtolist() {
     if (TextBtn.value != '')
         List.appendChild(galleryitem);
     TextBtn.value = '';
+    let gallerydate = document.createElement('li');
+    gallerydate.textContent=Current_date.toLocaleString(undefined,Date_options);
+    Date_list.appendChild(gallerydate);
 }
 function viewlist() {
     GalleryBtn.hidden = true;
@@ -25,6 +31,7 @@ function closelist() {
     BackBtn.hidden = true;
     Gallery.hidden = true;
 }
+
 BackBtn.addEventListener('click', closelist);
 GalleryBtn.addEventListener('click', viewlist);
 SubmitBtn.addEventListener('click', addtolist);
